@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Spot TV – O jornal da Spot Games</title>
+    <meta
+      name="claude:search"
+      content="Site da Spot TV, o jornal em vídeo da Spot Games, servidor brasileiro de Minecraft. Funciona como uma televisão: tela com o último episódio, grade de programação, créditos da equipe e perguntas frequentes. Visual de telejornal com cores do logo, dourado, azul e vermelho."
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bungee&family=Barlow:wght@400;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="w nav">
+        <a class="logo d" href="#"
+          ><img src="assets/logo.png" alt="Spot TV" /><span>Spot TV</span></a
+        >
+        <a class="l" href="#grade">Programação</a
+        ><a class="l" href="#equipe">Equipe</a
+        ><a class="l" href="#faq">Dúvidas</a
+        ><a class="l k" href="#perguntas">Perguntas</a>
+        <button class="b" id="th" type="button" aria-label="Mudar tema">
+          Tema</button
+        ><a
+          class="b g"
+          href="https://discord.gg/spotgames"
+          target="_blank"
+          rel="noopener"
+          >Discord</a
+        >
+      </div>
+    </header>
+    <div class="tick">
+      <b class="d">Notícias</b>
+      <div class="tw"><div class="tr" id="tr"></div></div>
+    </div>
+    <main>
+      <div class="w" id="home">
+        <div class="hero">
+          <div>
+            <h1 class="d">O jornal da Spot Games</h1>
+            <p>
+              Novidades, eventos e entrevistas do Survival Valley e do RankUp,
+              em vídeo e direto da bancada.
+            </p>
+            <div class="cta">
+              <a class="b g" href="#grade">Ver programação</a
+              ><a class="b c" href="#perguntas">Enviar pergunta</a>
+            </div>
+          </div>
+          <div class="tv">
+            <div class="sc" id="sc">
+              <img class="bug" src="assets/logo.png" alt="" />
+              <div class="big d" id="bn">03</div>
+              <a class="play d" id="pl" href="#grade">Em breve</a>
+              <div class="lt">
+                <span class="t d" id="tt"></span><span class="s" id="ts"></span>
+              </div>
+            </div>
+            <div class="led">
+              <span><i></i>Canal Spot TV</span><span id="tn"></span>
+            </div>
+          </div>
+        </div>
+
+        <section id="grade">
+          <h2 class="d">Programação</h2>
+          <p class="sub">Escolha um episódio para colocar na tela.</p>
+          <table>
+            <tbody id="tb"></tbody>
+          </table>
+        </section>
+
+        <section id="equipe">
+          <h2 class="d">Créditos</h2>
+          <p class="sub">Quem coloca a Spot TV no ar.</p>
+          <div class="cr">
+            <dl>
+              <div>
+                <dt>Apresentação</dt>
+                <dd>Bressan</dd>
+              </div>
+              <div>
+                <dt>Reportagem</dt>
+                <dd>Luci</dd>
+              </div>
+              <div>
+                <dt>Roteiros</dt>
+                <dd>NexuZada</dd>
+              </div>
+              <div>
+                <dt>Gravações</dt>
+                <dd>Duvuls</dd>
+              </div>
+              <div>
+                <dt>Edição</dt>
+                <dd>NexuZada</dd>
+              </div>
+              <div class="e">Feito por jogadores, para jogadores</div>
+            </dl>
+          </div>
+        </section>
+
+        <section id="faq">
+          <h2 class="d">Dúvidas</h2>
+          <p class="sub">&nbsp;</p>
+          <details>
+            <summary>Onde assisto aos vídeos?</summary>
+            <p>
+              No canal da Spot Games no YouTube. Aqui no site você acompanha a
+              programação.
+            </p>
+          </details>
+          <details>
+            <summary>Quando sai o próximo episódio?</summary>
+            <p>Estamos começando. Os avisos saem primeiro no Discord.</p>
+          </details>
+          <details>
+            <summary>Posso mandar perguntas para as entrevistas?</summary>
+            <p>Pode. Abra a aba Perguntas, escolha o vídeo e envie a sua.</p>
+          </details>
+        </section>
+      </div>
+      <div class="w" id="pv" hidden>
+        <section>
+          <h2 class="d">Mande sua pergunta</h2>
+          <p class="sub">
+            Escolha o vídeo e escreva o que você quer saber. Lemos todas e
+            levamos as melhores para a entrevista.
+          </p>
+          <form class="fm" id="qf" novalidate>
+            <div>
+              <label for="qe">Para qual vídeo?</label
+              ><select id="qe"></select>
+            </div>
+            <div>
+              <label for="qn">Seu nick no servidor</label
+              ><input id="qn" maxlength="24" autocomplete="off" />
+            </div>
+            <div>
+              <label for="qq">Sua pergunta</label
+              ><textarea id="qq" maxlength="280"></textarea>
+              <div class="h"><span id="qc">0</span>/280 caracteres</div>
+            </div>
+            <button class="b g" id="qs" type="submit">Enviar pergunta</button>
+            <p id="ms" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+        <section id="rcv" hidden>
+          <h2 class="d">Perguntas recebidas</h2>
+          <p class="sub">Só quem edita o site vê esta lista.</p>
+          <div id="rl"></div>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <div class="w">
+        <div class="soc">
+          <a href="https://discord.gg/spotgames" target="_blank" rel="noopener"
+            >Discord</a
+          ><a
+            href="https://www.youtube.com/@spotgamesoficial"
+            target="_blank"
+            rel="noopener"
+            >YouTube</a
+          ><a
+            href="https://www.instagram.com/spotgames_net/"
+            target="_blank"
+            rel="noopener"
+            >Instagram</a
+          ><a
+            href="https://www.tiktok.com/@spotgames.net"
+            target="_blank"
+            rel="noopener"
+            >TikTok</a
+          ><a href="https://x.com/spotgames_net" target="_blank" rel="noopener"
+            >X</a
+          >
+        </div>
+        Spot TV é a equipe de jornalismo da Spot Games, servidor de Minecraft
+        brasileiro. IP: spotgames.net<br />A Spot Games não possui qualquer
+        afiliação ou endosso da Mojang. Spot Games © Todos os direitos
+        reservados.
+      </div>
+    </footer>
+    <script src="script.js"></script>
+  </body>
+</html>
